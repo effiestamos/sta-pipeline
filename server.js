@@ -18,17 +18,15 @@ const SPREADSHEET_ID = '11YuQ4xweAflQmiREbaC1IbC_8heTt9UN3FHQy-ry0EE';
 const CLOSERS = [
   'AMMAR ELMAHALAWY',
   'JACK WATSON',
-  'DAVID MELMAN',
-  'THIAGO DUARTE',
-  'AARON BREWER'
+  'GABRIEL RYAN',
+  'JOSH HARRIS'
 ];
 
 const CLOSER_DROPDOWN_MAP = {
   'AMMAR ELMAHALAWY': 'Ammar',
   'JACK WATSON': 'Jack',
-  'DAVID MELMAN': 'David',
-  'THIAGO DUARTE': 'Thiago',
-  'AARON BREWER': 'Aaron'
+  'GABRIEL RYAN': 'Gabriel',
+  'JOSH HARRIS': 'Josh'
 };
 
 const STATUS_OPTIONS = [
