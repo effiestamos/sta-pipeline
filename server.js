@@ -364,12 +364,24 @@ Return ONLY valid JSON:
 
     const message = await anthropic.messages.create({
       model: 'claude-sonnet-5-5',
-      max_tokens: 4000,
+      max_tokens: 8000,
       messages: [{ role: 'user', content: prompt }],
     });
 
-    const responseText = message.content[0].text;
-    const cleanJson = responseText.replace(/```json|```/g, '').trim();
+    // Find the text block (newer models may return other block types first)
+    const textBlock = (message.content || []).find(b => b.type === 'text' && typeof b.text === 'string');
+    if (!textBlock) {
+      console.error('No text block in response:', JSON.stringify(message).slice(0, 2000));
+      throw new Error(`AI returned no text (stop_reason: ${message.stop_reason}). Try again.`);
+    }
+    const responseText = textBlock.text;
+    // Grab everything from the first { to the last } so stray text/code fences can't break JSON
+    const firstBrace = responseText.indexOf('{');
+    const lastBrace = responseText.lastIndexOf('}');
+    if (firstBrace === -1 || lastBrace === -1) {
+      throw new Error('AI response contained no JSON. Try again.');
+    }
+    const cleanJson = responseText.slice(firstBrace, lastBrace + 1);
     const parsed = JSON.parse(cleanJson);
 
     const skipped = parsed.skipped || [];
